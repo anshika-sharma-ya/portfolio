@@ -197,12 +197,13 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:7
 .welcome .hand-sweep{position:absolute}
 
 /* v7: avatar sticker, star stickers, tilting cards */
-.me{--skin:#f5d6c3;--hair:#2b1a14;--top:#e9b9c9;filter:drop-shadow(0 8px 10px rgba(60,30,40,.3));cursor:pointer;z-index:3}
+.me{--skin:#f9e0d0;--hair:#3a2620;filter:drop-shadow(0 8px 10px rgba(60,30,40,.3));cursor:pointer;z-index:3}
+.metag{position:absolute;right:-30%;bottom:-6%;font:700 20px Caveat,cursive;color:var(--pen);rotate:-8deg;white-space:nowrap}
 .me svg{display:block;width:100%;height:auto;overflow:visible}
 .me .eyes{transform-box:fill-box;transform-origin:center}
 .me.blink .eyes{transform:scaleY(.1)}
 .me .eyes{transition:transform .08s}
-.me.talk .mouth{d:path("M86 124Q100 148 114 124Z")}
+.me.talk .mouth{d:path("M92 126Q100 142 108 126Q100 122 92 126Z")}
 .bubble{position:absolute;left:50%;bottom:100%;translate:-50% 0;min-width:150px;max-width:220px;background:#fffdf6;border:1.5px solid #2a2620;border-radius:16px;padding:8px 12px;font:600 18px/1.15 Caveat,cursive;text-align:center;box-shadow:3px 3px 0 #2a2620;opacity:0;scale:.6;transform-origin:50% 100%;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;margin-bottom:6px}
 .bubble::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:#fffdf6;border:1.5px solid #2a2620;border-width:0 1.5px 1.5px 0;translate:-50% -6px;rotate:45deg}
 .me.say .bubble,.me:hover .bubble{opacity:1;scale:1}
@@ -358,31 +359,39 @@ nav .mob{display:none}
 
     <figure class="scrap me" id="me" style="left:53%;bottom:11%;width:15%;--r:4deg;--d:.8s;margin:0" aria-label="Illustrated avatar of Anshika. Click it to say hi.">
       <div class="bubble" id="bub" aria-live="polite">hi, I'm Anshika!</div>
-      <svg viewBox="-10 20 220 220" aria-hidden="true">
-        <defs><g id="av">
-          <path d="M54 96C46 36 154 36 146 96L156 196Q100 206 44 196Z" fill="var(--hair)"/>
-          <path d="M26 240Q28 178 100 170Q172 178 174 240Z" fill="var(--top)"/>
-          <rect x="88" y="138" width="24" height="36" rx="10" fill="var(--skin)"/>
-          <circle cx="60" cy="108" r="9" fill="var(--skin)"/><circle cx="140" cy="108" r="9" fill="var(--skin)"/>
-          <ellipse cx="100" cy="102" rx="40" ry="46" fill="var(--skin)"/>
-        </g></defs>
-        <use href="#av" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" style="stroke:#fff"/>
+      <svg viewBox="-6 14 212 228" aria-hidden="true">
+        <defs>
+          <pattern id="flo" width="12" height="12" patternUnits="userSpaceOnUse"><rect width="12" height="12" fill="#f3eee4"/><g fill="#c9c2b4"><circle cx="3" cy="3" r="1.3"/><circle cx="9" cy="9" r="1.3"/></g><circle cx="3" cy="3" r=".6" fill="#e9b9c9"/></pattern>
+          <radialGradient id="iris" cx=".5" cy=".7" r=".7"><stop offset="0" stop-color="#7a5444"/><stop offset=".6" stop-color="#2b1a14"/></radialGradient>
+          <g id="av">
+            <path d="M42 92C36 18 164 18 158 92L168 200Q152 214 138 198L132 178H68L62 198Q48 214 32 200Z" fill="var(--hair)"/>
+            <path d="M34 242Q38 172 100 164Q162 172 166 242Z" fill="#2b2730"/>
+            <ellipse cx="100" cy="94" rx="52" ry="50" fill="var(--skin)"/>
+          </g>
+        </defs>
+        <use href="#av" fill="none" stroke="#fff" stroke-width="14" stroke-linejoin="round" style="stroke:#fff"/>
         <use href="#av"/>
-        <path d="M82 172Q100 188 118 172" fill="none" stroke="#2a2620" stroke-width="2" opacity=".25"/>
-        <g fill="#d9b45a"><circle cx="57" cy="103" r="2"/><circle cx="56" cy="111" r="2"/><circle cx="143" cy="103" r="2"/><circle cx="144" cy="111" r="2"/></g>
-        <g fill="none" stroke="#d9b45a" stroke-width="2.4"><circle cx="60" cy="122" r="4.5"/><circle cx="140" cy="122" r="4.5"/></g>
-        <path d="M60 104Q56 52 100 50Q144 52 140 104Q138 80 128 70Q112 58 100 60Q88 58 72 70Q62 80 60 104Z" fill="var(--hair)"/>
-        <path d="M101 58Q90 72 84 88Q76 102 66 118L56 112Q54 62 101 54Z" fill="var(--hair)"/>
-        <path d="M99 58Q110 72 116 88Q124 102 134 118L144 112Q146 62 99 54Z" fill="var(--hair)"/>
-        <path d="M98 60Q86 74 80 92M102 60Q114 74 120 92" fill="none" stroke="#5a3a2c" stroke-width="1.5" opacity=".6"/>
-                <g class="eyes"><ellipse cx="84" cy="104" rx="7.5" ry="8" fill="#fff"/><ellipse cx="116" cy="104" rx="7.5" ry="8" fill="#fff"/>
-          <g id="pup" fill="#2b1a14"><circle cx="84" cy="105" r="4.6"/><circle cx="116" cy="105" r="4.6"/></g></g>
-        <path d="M75 93Q84 89 92 92M108 92Q116 89 125 93" fill="none" stroke="var(--hair)" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="106" cy="117" r="1.6" fill="#d9b45a"/>
-        <ellipse cx="72" cy="120" rx="8" ry="5" fill="#f08aa4" opacity=".5"/><ellipse cx="128" cy="120" rx="8" ry="5" fill="#f08aa4" opacity=".5"/>
-        <path class="mouth" d="M86 124Q100 142 114 124Z" fill="#8a2e3e"/><path d="M89 125.5Q100 129 111 125.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-        <use href="#st" x="124" y="46" width="24" height="24"/>
-        <text x="100" y="224" text-anchor="middle" font-family="Caveat" font-size="22" fill="#2a2620">that's me ✦</text>
+        <path d="M78 168Q100 178 122 168L128 242H72Z" fill="url(#flo)"/>
+        <path d="M84 168L82 186M116 168L118 186" stroke="#f3eee4" stroke-width="2"/>
+        <rect x="90" y="138" width="20" height="30" rx="9" fill="var(--skin)"/>
+        
+        <path d="M48 104Q42 28 100 26Q158 28 152 104Q148 86 138 86Q128 62 102 48Q100 54 98 48Q72 62 62 86Q52 86 48 104Z" fill="var(--hair)"/>
+        <path d="M50 78Q42 122 56 160Q58 128 64 104Z M150 78Q158 122 144 160Q142 128 136 104Z" fill="var(--hair)"/>
+        <path d="M62 44Q100 26 140 46" fill="none" stroke="#6b4a3e" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+        <g transform="rotate(-28 66 60)"><rect x="56" y="54" width="20" height="5" rx="2.5" fill="#f6c6d4"/><rect x="56" y="62" width="20" height="5" rx="2.5" fill="#f6c6d4"/></g>
+        <g class="eyes">
+          <ellipse cx="80" cy="102" rx="11.5" ry="13.5" fill="url(#iris)"/><ellipse cx="120" cy="102" rx="11.5" ry="13.5" fill="url(#iris)"/>
+          <g id="pup"><circle cx="80" cy="103" r="5" fill="#1a0f0b"/><circle cx="120" cy="103" r="5" fill="#1a0f0b"/>
+            <g fill="#fff"><circle cx="84" cy="96" r="3.6"/><circle cx="124" cy="96" r="3.6"/><circle cx="76" cy="109" r="1.6"/><circle cx="116" cy="109" r="1.6"/></g></g>
+          <path d="M67 94Q80 84 93 93M107 93Q120 84 133 94" fill="none" stroke="#1a0f0b" stroke-width="3.4" stroke-linecap="round"/>
+        </g>
+        <g fill="none" stroke="#1c1a1f" stroke-width="2.6"><rect x="63" y="86" width="34" height="31" rx="10"/><rect x="103" y="86" width="34" height="31" rx="10"/><path d="M97 98Q100 95 103 98M63 96L52 92M137 96L148 92"/></g>
+        <g fill="#f29ab0" opacity=".55"><ellipse cx="68" cy="124" rx="9" ry="5"/><ellipse cx="132" cy="124" rx="9" ry="5"/></g>
+        <g stroke="#e0728f" stroke-width="1.3" stroke-linecap="round"><path d="M64 123l2-3M69 123l2-3M74 123l2-3M126 123l2-3M131 123l2-3M136 123l2-3"/></g>
+        <circle cx="100" cy="119" r="1.3" fill="#d99a86"/>
+        <path class="mouth" d="M94 127Q100 136 106 127Q100 124 94 127Z" fill="#c4566a"/>
+        <g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M168 186c-4-6-14-2-10 6l10 10 10-10c4-8-6-12-10-6z"/><path d="M182 210c-3-4-9-1-6 4l6 6 6-6c3-5-3-8-6-4z"/></g>
+        <use href="#st" x="134" y="30" width="24" height="24"/>
       </svg>
     </figure>
   </div>
@@ -398,7 +407,7 @@ nav .mob{display:none}
         <a href="#work"><b>01.</b><span>Blockchain Visualizer</span></a>
         <a href="#work"><b>02.</b><span>Smart Autocomplete</span></a>
         <a href="#work"><b>03.</b><span>E-commerce @ Super Auto</span></a>
-        <a href="#work"><b>04.</b><span>Dev Diva Jam winner</span></a>
+        <a href="#work"><b>04.</b><span>Divagram · Dev Diva Jam</span></a>
         <a href="https://ijacen.iraj.in/paperdetails/22146" target="_blank" rel="noopener"><b>05.</b><span>IJACEN paper</span></a>
         <a href="#research"><b>06.</b><span>Survival analysis</span></a>
         <a href="#skills"><b>07.</b><span>NPTEL Java · 91%</span></a>
@@ -424,7 +433,7 @@ nav .mob{display:none}
 </div>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><p class="hand hover-hint">hover a card to straighten it out ✎</p></div>
+  <div class="head"><h2>Selected work</h2><p class="hand hover-hint">cards lean toward your cursor ✎</p></div>
   <div class="works">
     <article class="work sheet drop" style="--r:-1.2deg"><span class="tape"></span><span class="n">01.</span>
       <div class="art"><svg id="chain" viewBox="0 0 220 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
@@ -452,16 +461,11 @@ nav .mob{display:none}
         <div class="tags">React.js / Node.js / Express.js / MongoDB / Docker / AWS</div></div>
     </article>
     <article class="work sheet drop" style="--r:-.9deg"><span class="tape" style="--c:#c7dcef;--t:3deg"></span><span class="n">04.</span>
-      <div class="art"><svg viewBox="0 0 220 260" aria-hidden="true">
-        <g fill="none" stroke="#eee7d3" stroke-width="1.5"><circle cx="110" cy="120" r="84" opacity=".2"/><circle cx="110" cy="120" r="62" opacity=".35"/></g>
-        <path d="M110 66l44 17v33c0 30-19 50-44 61-25-11-44-31-44-61V83z" fill="#e9b9c9"/>
-        <path d="M90 118l14 14 28-30" fill="none" stroke="#14130f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-        <use href="#st" x="160" y="30" width="38" height="38"/><use href="#st" x="22" y="180" width="28" height="28"/>
-        <text x="110" y="236" text-anchor="middle" font-family="Caveat" font-size="24" fill="#f6e27f">1st place ★</text>
-      </svg></div>
-      <div class="col"><h3>Women's safety &amp; finance app</h3><div class="sub">Winner, Dev Diva Jam</div>
-        <p>A hackathon app bringing personal safety tools and money management together for women. It won the Dev Diva Jam (₹10,000 prize pool).</p>
-        <div class="tags">Hackathon / Product design / Full stack</div></div>
+      <a class="art shot" href="https://divagram.vercel.app" target="_blank" rel="noopener"><img src="img/divagram.jpg" alt="Divagram overview dashboard: income, savings rate and goals" loading="lazy" width="799" height="609"></a>
+      <div class="col"><h3>Divagram</h3><div class="sub">Winner, Dev Diva Jam</div>
+        <p>A money app that works out decisions for you: where your income goes, which goals are on track or will miss their deadline and what to do about it, plus tools for spending plans, relocating and investing. It won first place at Dev Diva Jam (₹10,000).</p>
+        <a class="visit" href="https://divagram.vercel.app" target="_blank" rel="noopener">divagram.vercel.app ↗</a>
+        <div class="tags">Hackathon / Personal finance / Full stack</div></div>
     </article>
     <article class="work sheet drop" id="whimsi" style="--r:1.1deg"><span class="tape" style="--c:#f6e27f;--t:-3deg"></span><span class="n">05.</span>
       <a class="art shot" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener"><img src="img/whimsi.jpg" alt="Whimsi homepage: how well do you really know me?" loading="lazy" width="799" height="609"></a>
