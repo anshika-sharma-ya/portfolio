@@ -98,6 +98,10 @@ nav a:hover,nav a:focus-visible{color:var(--pen)}
 .work .sub{font:700 15px "Archivo Narrow",sans-serif;margin-bottom:10px}
 .work p{font-size:14.5px;line-height:1.55}
 .art{background:#14130f;color:#eee7d3;min-height:240px;position:relative;overflow:hidden}
+.art.shot{display:block;background:#fff;border:1.5px solid #2a2620;box-shadow:4px 4px 0 #2a2620}.art.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s}.art.shot:hover img{transform:scale(1.04)}
+.visit{display:inline-block;margin:8px 0 4px;font:700 13px "Archivo Narrow",sans-serif;letter-spacing:.03em;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.clipping h3 a{color:inherit;text-decoration:none}.clipping h3 a:hover{text-decoration:underline}
+.aboutbtns{display:flex;flex-wrap:wrap;gap:14px}
 .art svg{width:100%;height:100%;display:block;position:absolute;inset:0}
 .nums{display:flex;gap:16px;flex-wrap:wrap;margin:6px 0 10px}
 .nums div{font-size:12px;color:var(--mut);line-height:1.3}
@@ -326,7 +330,7 @@ nav .mob{display:none}
 
     <div class="scrap sheet index" style="right:6%;bottom:6%;width:23%;--r:-3deg;--d:.6s">
       <b>CURRENTLY / RECENTLY</b>
-      Full Stack Dev @ Steel Auto India<br>Intern @ SourceFuse<br>LeetCode: anshikaa1111
+      Full Stack Dev @ Super Auto India<br>Intern @ SourceFuse<br>LeetCode: anshikaa1111
     </div>
 
     <div class="scrap sheet note" style="left:7%;bottom:5%;width:19%;--r:-5deg;--d:.7s">
@@ -346,20 +350,20 @@ nav .mob{display:none}
       <div class="spot">
         <a href="#work"><b>01.</b><span>Blockchain Visualizer</span></a>
         <a href="#work"><b>02.</b><span>Smart Autocomplete</span></a>
-        <a href="#work"><b>03.</b><span>E-commerce @ Steel Auto</span></a>
+        <a href="#work"><b>03.</b><span>E-commerce @ Super Auto</span></a>
         <a href="#work"><b>04.</b><span>Dev Diva Jam winner</span></a>
-        <a href="#research"><b>05.</b><span>IJACEN paper</span></a>
+        <a href="https://ijacen.iraj.in/paperdetails/22146" target="_blank" rel="noopener"><b>05.</b><span>IJACEN paper</span></a>
         <a href="#research"><b>06.</b><span>Survival analysis</span></a>
         <a href="#skills"><b>07.</b><span>NPTEL Java · 91%</span></a>
-        <a href="https://leetcode.com/u/anshikaa1111/" target="_blank" rel="noopener"><b>08.</b><span>LeetCode</span></a>
-        <a href="https://www.linkedin.com/in/anshika-sharma-connect/" target="_blank" rel="noopener"><b>09.</b><span>LinkedIn</span></a>
+        <a href="#whimsi"><b>08.</b><span>Whimsi</span></a>
+        <a href="#guidehub"><b>09.</b><span>GuideHub</span></a>
       </div>
     </div>
     <div class="sheet blu">
       <h3>Welcome to my little corner</h3>
-      <div class="cols"><p>I'm a computer science student specialising in AI and machine learning, and I like building things end to end: the database, the API, the interface and the cloud it runs on.</p>
-      <p>Lately that has meant tracing Bitcoin transactions across hops, building search that answers as you type, shipping an e-commerce store to AWS, and publishing research on whether blockchain voting is actually usable.</p></div>
-      <a class="stampbtn" href="#contact"><span>WRITE TO ME</span></a>
+      <div class="cols"><p>Hi, I'm Anshika, a B.Tech CSE (AI &amp; ML) student at Dronacharya College of Engineering, graduating in 2028. I like owning a product end to end: the database, the API, the interface and the cloud it runs on.</p>
+      <p>I've shipped a full-stack store to AWS at Super Auto India, built Whimsi and GuideHub, traced Bitcoin across hops, and published research on whether blockchain voting is actually usable. I won Dev Diva Jam, and I'm looking for internships in full-stack or AI/ML.</p></div>
+      <div class="aboutbtns"><a class="stampbtn" href="#contact"><span>WRITE TO ME</span></a><a class="stampbtn" href="Anshika_Sharma_Resume.pdf" download><span>MY RESUME ↓</span></a></div>
     </div>
     <div class="sheet peachy" aria-hidden="true"></div>
     <div class="sheet sage">
@@ -396,7 +400,7 @@ nav .mob{display:none}
     </article>
     <article class="work sheet drop" style="--r:.8deg"><span class="tape" style="--c:#c9dfc4"></span><span class="n">03.</span>
       <div class="art route" id="route"><span>React + Tailwind UI</span><span>Auth · catalogue · cart</span><span>Express REST API</span><span>MongoDB</span><span>Docker image</span><span>AWS deploy</span></div>
-      <div class="col"><h3>Full-stack e-commerce platform</h3><div class="sub">Steel Auto India Limited</div>
+      <div class="col"><h3>Full-stack e-commerce platform</h3><div class="sub">Super Auto India Limited</div>
         <p>An online store with sign-in, product catalogue, cart, checkout and an admin panel. I built the APIs and database layer, containerised it with Docker and deployed it on AWS.</p>
         <div class="tags">React.js / Node.js / Express.js / MongoDB / Docker / AWS</div></div>
     </article>
@@ -412,6 +416,20 @@ nav .mob{display:none}
         <p>A hackathon app bringing personal safety tools and money management together for women. It won the Dev Diva Jam (₹10,000 prize pool).</p>
         <div class="tags">Hackathon / Product design / Full stack</div></div>
     </article>
+    <article class="work sheet drop" id="whimsi" style="--r:1.1deg"><span class="tape" style="--c:#f6e27f;--t:-3deg"></span><span class="n">05.</span>
+      <a class="art shot" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener"><img src="img/whimsi.jpg" alt="Whimsi homepage: how well do you really know me?" loading="lazy" width="799" height="609"></a>
+      <div class="col"><h3>Whimsi</h3><div class="sub">A friendship &amp; couple test game</div>
+        <p>Answer a few questions about yourself, share one link, and see how well your friends or partner really know you. No sign-ups, a score breakdown with a private leaderboard, and a round 2 that writes sharper questions from how people guessed.</p>
+        <a class="visit" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener">playwhimsi.vercel.app ↗</a>
+        <div class="tags">Web app / Game design / Vercel</div></div>
+    </article>
+    <article class="work sheet drop" id="guidehub" style="--r:-1deg"><span class="tape" style="--c:#c7dcef;--t:2deg"></span><span class="n">06.</span>
+      <a class="art shot" href="https://guidehub-app.vercel.app" target="_blank" rel="noopener"><img src="img/guidehub.jpg" alt="GuideHub homepage: read any codebase like you wrote it" loading="lazy" width="800" height="600"></a>
+      <div class="col"><h3>GuideHub</h3><div class="sub">Read any codebase like you wrote it</div>
+        <p>Paste a public GitHub repo and GuideHub maps it: stack, entry points, a reading path and an architecture map, plus answers that cite the exact lines. It also finds good first issues so new contributors know where to help.</p>
+        <a class="visit" href="https://guidehub-app.vercel.app" target="_blank" rel="noopener">guidehub-app.vercel.app ↗</a>
+        <div class="tags">Next.js / GitHub API / Code search</div></div>
+    </article>
   </div>
 </div></section>
 
@@ -419,7 +437,7 @@ nav .mob{display:none}
   <div class="book">
     <div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h2 style="line-height:64px">Experience &amp; school</h2>
-    <div class="entry"><div class="d">Jun – Jul 2026<small>FARIDABAD, INDIA</small></div><div><h3>Steel Auto India Limited</h3><div class="role">Full Stack Developer</div><ul><li>Built and deployed a full-stack e-commerce app with React.js, Node.js, Express.js, MongoDB and Tailwind CSS: auth, catalogue, cart, checkout and admin.</li><li>Built RESTful APIs and database operations, containerised with Docker and deployed on AWS.</li></ul></div></div>
+    <div class="entry"><div class="d">Jun – Jul 2026<small>FARIDABAD, INDIA</small></div><div><h3>Super Auto India Limited</h3><div class="role">Full Stack Developer</div><ul><li>Built and deployed a full-stack e-commerce app with React.js, Node.js, Express.js, MongoDB and Tailwind CSS: auth, catalogue, cart, checkout and admin.</li><li>Built RESTful APIs and database operations, containerised with Docker and deployed on AWS.</li></ul></div></div>
     <div class="entry"><div class="d">Jul 2026<small>REMOTE</small></div><div><h3>SourceFuse</h3><div class="role">Full Stack Developer Intern</div><ul><li>Hands-on full-stack training in React.js, TypeScript, JavaScript, Node.js, HTML, CSS, REST APIs and databases.</li><li>Applied OOP, async programming, API integration, data validation, Git and GitHub in practical projects.</li></ul></div></div>
     <div class="entry"><div class="d">2024 – 2028<small>GURUGRAM</small></div><div><h3>Dronacharya College of Engineering</h3><div class="role">B.Tech CSE (AI &amp; ML) · CGPA 8.3 through sem IV</div></div></div>
     <div class="entry" style="margin-bottom:0"><div class="d">2022 · 2024<small>DWARKA, NEW DELHI</small></div><div><h3>Modern Convent School</h3><div class="role">Class X 93.4% · Class XII 78.4%</div></div></div>
@@ -429,7 +447,7 @@ nav .mob{display:none}
 <section class="band" id="research"><div class="wrap">
   <div class="head"><h2>Research clippings</h2><p class="hand">two papers, two conferences</p></div>
   <div class="clips">
-    <article class="clipping drop" style="--r:-1deg"><div class="mast"><span>IJACEN · AUTHOR</span><span>JUL 2025</span></div><h3>Usability and Accessibility of Blockchain-Based E-Voting Systems</h3><p>An investigation of blockchain e-voting through decentralisation, immutability and transparency, asking above all whether real voters can use it. Published in IJACEN and presented at IRAJ in Abu Dhabi, UAE.</p></article>
+    <article class="clipping drop" style="--r:-1deg"><div class="mast"><span>IJACEN · AUTHOR</span><span>JUL 2025</span></div><h3><a href="https://ijacen.iraj.in/paperdetails/22146" target="_blank" rel="noopener">Usability and Accessibility of Blockchain-Based E-Voting Systems</a></h3><p>An investigation of blockchain e-voting through decentralisation, immutability and transparency, asking above all whether real voters can use it. Published in IJACEN and presented at IRAJ in Abu Dhabi, UAE.</p><a class="visit" href="https://ijacen.iraj.in/paperdetails/22146" target="_blank" rel="noopener">Read the paper ↗</a></article>
     <article class="clipping drop" style="--r:1.2deg"><div class="mast"><span>IC-ITSODS-2024 · CO-AUTHOR</span><span>DEC 2024</span></div><h3>Survival Analysis: A Mathematical Overview of Models, Challenges and Applications</h3><p>A review of Kaplan-Meier estimation, Cox proportional hazards, Weibull and exponential models, Bayesian methods, competing risks and multi-state models, with uses in healthcare, engineering and financial risk. Presented at Kurukshetra University.</p></article>
   </div>
 </div></section>
@@ -443,7 +461,7 @@ nav .mob{display:none}
 <section class="band" id="contact">
   <div class="post sheet">
     <span class="tape" style="left:8%;--t:-8deg"></span><span class="tape" style="left:auto;right:8%;--c:#e9b9c9;--t:6deg"></span>
-    <div class="left"><h2>Say hello</h2><p>Open to internships and full-stack or AI/ML roles. Drop me a line, I reply fast!</p><button class="btn" id="copy" type="button" style="margin-top:8px">Copy my email</button></div>
+    <div class="left"><h2>Say hello</h2><p>Open to internships and full-stack or AI/ML roles. Drop me a line, I reply fast!</p><button class="btn" id="copy" type="button" style="margin-top:8px">Copy my email</button> <a class="btn" href="Anshika_Sharma_Resume.pdf" download style="margin-top:8px">Download resume ↓</a></div>
     <div class="right">
       <div class="stampbox" aria-hidden="true">A</div>
       <svg class="pm" viewBox="0 0 110 110" aria-hidden="true"><g fill="none" stroke="#2a2620" stroke-width="1.5"><circle cx="45" cy="55" r="36"/><path d="M85 40q8-6 16 0t16 0M85 55q8-6 16 0t16 0M85 70q8-6 16 0t16 0"/></g><text x="45" y="52" text-anchor="middle" font-family="Special Elite" font-size="9" fill="#2a2620">DELHI NCR</text><text x="45" y="66" text-anchor="middle" font-family="Special Elite" font-size="9" fill="#2a2620">2026</text></svg>
