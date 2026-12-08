@@ -315,6 +315,22 @@ nav .mob{display:none}
 }
 @media(max-width:860px){header.desk{position:relative;z-index:5}.welcome .trio{position:relative}}
 @media(max-width:600px){nav{position:relative}nav .sig{font-size:58px;line-height:1.1}}
+
+/* v9: hero projects with live previews */
+.heroes{grid-template-columns:minmax(0,1fr)!important;gap:46px!important;margin-bottom:70px}
+.work.hero{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:30px 28px 26px}
+.work.hero h3{font-size:30px}
+.how{margin:10px 0 6px;padding-left:20px;font-size:14px;line-height:1.5}.how li{margin:3px 0}
+.live{border:1.5px solid #2a2620;box-shadow:5px 5px 0 #2a2620;background:#fff;display:flex;flex-direction:column;align-self:start}
+.live .bar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1.5px solid #2a2620;background:#f3eee4;font:700 12px "Archivo Narrow",sans-serif}
+.live .bar i{width:9px;height:9px;border-radius:50%;background:#e9b9c9;border:1px solid #2a2620}.live .bar i+i{background:#f6e27f}.live .bar i+i+i{background:#c9dfc4}
+.live .bar span{flex:1;margin-left:6px;background:#fff;border:1px solid #cfc6b4;border-radius:999px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.live .bar a{color:inherit}
+.live .screen{position:relative;aspect-ratio:16/11;overflow:hidden;background:#fff}
+.live .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.live iframe{position:absolute;left:0;top:0;width:1280px;height:880px;border:0;transform-origin:0 0;transform:scale(var(--s,.5));background:transparent}
+.head.more{margin-top:10px}
+@media(max-width:860px){.work.hero{grid-template-columns:minmax(0,1fr);padding:22px 18px}.live .screen{aspect-ratio:4/5}.live iframe{width:420px;height:525px;transform:scale(var(--s,.8))}}
 </style>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -442,15 +458,15 @@ nav .mob{display:none}
       <span class="tape" style="--c:#f6e27f;--t:4deg"></span>
       <div class="lbl" style="text-align:center">FIND MY WORK IN</div>
       <div class="spot">
-        <a href="#work"><b>01.</b><span>Blockchain Visualizer</span></a>
-        <a href="#work"><b>02.</b><span>Smart Autocomplete</span></a>
+        <a href="#whimsi"><b>01.</b><span>Whimsi</span></a>
+        <a href="#guidehub"><b>02.</b><span>GuideHub</span></a>
         <a href="#work"><b>03.</b><span>E-commerce @ Super Auto</span></a>
         <a href="#work"><b>04.</b><span>Divagram · Dev Diva Jam</span></a>
         <a href="https://ijacen.iraj.in/paperdetails/22146" target="_blank" rel="noopener"><b>05.</b><span>IJACEN paper</span></a>
         <a href="#research"><b>06.</b><span>Survival analysis</span></a>
         <a href="#skills"><b>07.</b><span>NPTEL Java · 91%</span></a>
-        <a href="#whimsi"><b>08.</b><span>Whimsi</span></a>
-        <a href="#guidehub"><b>09.</b><span>GuideHub</span></a>
+        <a href="#work"><b>08.</b><span>Smart Autocomplete</span></a>
+        <a href="https://leetcode.com/u/anshikaa1111/" target="_blank" rel="noopener"><b>09.</b><span>LeetCode</span></a>
       </div>
     </div>
     <div class="sheet blu">
@@ -471,16 +487,32 @@ nav .mob{display:none}
 </div>
 
 <section class="band" id="work"><div class="wrap">
-  <div class="head"><h2>Selected work</h2><p class="hand hover-hint">cards lean toward your cursor ✎</p></div>
-  <div class="works">
-    <article class="work sheet drop" style="--r:-1.2deg"><span class="tape"></span><span class="n">01.</span>
-      <div class="art"><svg id="chain" viewBox="0 0 220 260" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
-      <div class="col"><h3>Blockchain Transaction Visualizer</h3><div class="sub">Crypto forensics tool</div>
-        <p>A Bitcoin data pipeline on the Blockchain.com API that parses live transactions, clusters addresses and follows payment paths across five or more hops, for tracing stolen funds and spotting mixer patterns.</p>
-        <div class="nums"><div><b>40%</b>less manual tracing</div><div><b>35%</b>faster fetches</div><div><b>5+</b>hops</div></div>
-        <div class="tags">Python / Blockchain.com API / Caching / Graph traversal</div></div>
+  <div class="head"><h2>Selected work</h2><p class="hand hover-hint">live previews, scroll inside them ✎</p></div>
+  <div class="works heroes">
+    <article class="work sheet drop hero" id="whimsi" style="--r:-.6deg"><span class="tape" style="--c:#f6e27f;--t:-3deg"></span><span class="n">01.</span>
+      <div class="live"><div class="bar"><i></i><i></i><i></i><span>playwhimsi.vercel.app</span><a href="https://playwhimsi.vercel.app" target="_blank" rel="noopener">open ↗</a></div>
+        <div class="screen"><img src="img/whimsi.jpg" alt="Whimsi homepage" loading="lazy"><iframe src="https://playwhimsi.vercel.app" title="Live preview of playwhimsi.vercel.app" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="col"><h3>Whimsi</h3><div class="sub">A friendship &amp; couple test game</div>
+        <div class="nums"><div><b>110k+</b>users</div><div><b>500k+</b>views on X</div></div>
+        <p>Answer a few questions about yourself, share one link, and see how well your friends or partner really know you.</p>
+        <ol class="how"><li>Answer about you: pick starter questions or write your own</li><li>Share your link anywhere, no sign-ups on either side</li><li>See who wins: score tiers, a breakdown and a private leaderboard</li><li>Play round 2: sharper questions written from how people guessed</li></ol>
+        <a class="visit" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener">playwhimsi.vercel.app ↗</a>
+        <div class="tags">Web app / Game design / Vercel</div></div>
     </article>
-    <article class="work sheet drop" style="--r:1deg"><span class="tape" style="--c:#e9b9c9;--t:2deg"></span><span class="n">02.</span>
+    <article class="work sheet drop hero" id="guidehub" style="--r:.5deg"><span class="tape" style="--c:#c7dcef;--t:2deg"></span><span class="n">02.</span>
+      <div class="live"><div class="bar"><i></i><i></i><i></i><span>guidehub-app.vercel.app</span><a href="https://guidehub-app.vercel.app" target="_blank" rel="noopener">open ↗</a></div>
+        <div class="screen"><img src="img/guidehub.jpg" alt="GuideHub homepage" loading="lazy"><iframe src="https://guidehub-app.vercel.app" title="Live preview of guidehub-app.vercel.app" loading="lazy" tabindex="-1"></iframe></div></div>
+      <div class="col"><h3>GuideHub</h3><div class="sub">Read any codebase like you wrote it</div>
+        <div class="nums"><div><b>100+</b>visits</div><div><b>GSoC</b>contributor finder</div></div>
+        <p>Paste a public GitHub repo and GuideHub maps it: stack, entry points, a reading path and an architecture map, plus answers that cite the exact lines.</p>
+        <ol class="how"><li>Paste a repo: it reads one exact commit and finds the stack and modules</li><li>Read with receipts: every answer opens the file and lines it came from</li><li>Contribute: live good first issues, TODOs and untested code mapped to files, so open source and GSoC aspirants know exactly where to start</li></ol>
+        <a class="visit" href="https://guidehub-app.vercel.app" target="_blank" rel="noopener">guidehub-app.vercel.app ↗</a>
+        <div class="tags">Next.js / GitHub API / Code search</div></div>
+    </article>
+  </div>
+  <div class="head more"><h2>Explore other projects</h2><p class="hand hover-hint">cards lean toward your cursor ✎</p></div>
+  <div class="works">
+    <article class="work sheet drop" style="--r:1deg"><span class="tape" style="--c:#e9b9c9;--t:2deg"></span><span class="n">03.</span>
       <div class="art demo">
         <label for="q">TRY IT: A REAL TRIE</label>
         <input id="q" autocomplete="off" value="da" spellcheck="false">
@@ -492,32 +524,18 @@ nav .mob{display:none}
         <div class="nums"><div><b>50%</b>faster to result</div><div><b>40%</b>fewer API calls</div></div>
         <div class="tags">JavaScript / Trie / Caching / Pagination</div></div>
     </article>
-    <article class="work sheet drop" style="--r:.8deg"><span class="tape" style="--c:#c9dfc4"></span><span class="n">03.</span>
+    <article class="work sheet drop" style="--r:.8deg"><span class="tape" style="--c:#c9dfc4"></span><span class="n">04.</span>
       <div class="art route" id="route"><span>React + Tailwind UI</span><span>Auth · catalogue · cart</span><span>Express REST API</span><span>MongoDB</span><span>Docker image</span><span>AWS deploy</span></div>
       <div class="col"><h3>Full-stack e-commerce platform</h3><div class="sub">Super Auto India Limited</div>
         <p>An online store with sign-in, product catalogue, cart, checkout and an admin panel. I built the APIs and database layer, containerised it with Docker and deployed it on AWS.</p>
         <div class="tags">React.js / Node.js / Express.js / MongoDB / Docker / AWS</div></div>
     </article>
-    <article class="work sheet drop" style="--r:-.9deg"><span class="tape" style="--c:#c7dcef;--t:3deg"></span><span class="n">04.</span>
+    <article class="work sheet drop" style="--r:-.9deg"><span class="tape" style="--c:#c7dcef;--t:3deg"></span><span class="n">05.</span>
       <a class="art shot" href="https://divagram.vercel.app" target="_blank" rel="noopener"><img src="img/divagram.jpg" alt="Divagram overview dashboard: income, savings rate and goals" loading="lazy" width="799" height="609"></a>
       <div class="col"><h3>Divagram</h3><div class="sub">Winner, Dev Diva Jam</div>
         <p>A money app that works out decisions for you: where your income goes, which goals are on track or will miss their deadline and what to do about it, plus tools for spending plans, relocating and investing. It won first place at Dev Diva Jam (₹10,000).</p>
         <a class="visit" href="https://divagram.vercel.app" target="_blank" rel="noopener">divagram.vercel.app ↗</a>
         <div class="tags">Hackathon / Personal finance / Full stack</div></div>
-    </article>
-    <article class="work sheet drop" id="whimsi" style="--r:1.1deg"><span class="tape" style="--c:#f6e27f;--t:-3deg"></span><span class="n">05.</span>
-      <a class="art shot" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener"><img src="img/whimsi.jpg" alt="Whimsi homepage: how well do you really know me?" loading="lazy" width="799" height="609"></a>
-      <div class="col"><h3>Whimsi</h3><div class="sub">A friendship &amp; couple test game</div>
-        <p>Answer a few questions about yourself, share one link, and see how well your friends or partner really know you. No sign-ups, a score breakdown with a private leaderboard, and a round 2 that writes sharper questions from how people guessed.</p>
-        <a class="visit" href="https://playwhimsi.vercel.app" target="_blank" rel="noopener">playwhimsi.vercel.app ↗</a>
-        <div class="tags">Web app / Game design / Vercel</div></div>
-    </article>
-    <article class="work sheet drop" id="guidehub" style="--r:-1deg"><span class="tape" style="--c:#c7dcef;--t:2deg"></span><span class="n">06.</span>
-      <a class="art shot" href="https://guidehub-app.vercel.app" target="_blank" rel="noopener"><img src="img/guidehub.jpg" alt="GuideHub homepage: read any codebase like you wrote it" loading="lazy" width="800" height="600"></a>
-      <div class="col"><h3>GuideHub</h3><div class="sub">Read any codebase like you wrote it</div>
-        <p>Paste a public GitHub repo and GuideHub maps it: stack, entry points, a reading path and an architecture map, plus answers that cite the exact lines. It also finds good first issues so new contributors know where to help.</p>
-        <a class="visit" href="https://guidehub-app.vercel.app" target="_blank" rel="noopener">guidehub-app.vercel.app ↗</a>
-        <div class="tags">Next.js / GitHub API / Code search</div></div>
     </article>
   </div>
 </div></section>
@@ -642,8 +660,11 @@ cv.addEventListener('click',e=>{if(cv.closest('.scrap').dataset.moved)return;con
 const gro=new ResizeObserver(()=>{build();if(rm)requestAnimationFrame(frame)});gro.observe(cv);
 requestAnimationFrame(frame);
 
-// chain art for card 01
-$('#chain').innerHTML=[0,1,2,3,4,5].map(i=>{const x=i%2?120:40,y=20+i*38;return (i<5?`<path d="M${x+30} ${y+28} Q110 ${y+38} ${(i%2?40:120)+30} ${y+40}" stroke="#eee7d3" stroke-width="1.5" fill="none" opacity=".5"/>`:'')+`<rect x="${x}" y="${y}" width="60" height="28" rx="3" fill="${i===0||i===5?'#f6e27f':'none'}" stroke="#eee7d3" stroke-width="1.5"/><text x="${x+30}" y="${y+19}" text-anchor="middle" font-family="Special Elite" font-size="12" fill="${i===0||i===5?'#14130f':'#eee7d3'}">${i===0?'tx 0':'hop '+i}</text>`}).join('');
+
+
+// live previews: scale each site's real homepage to fit its box
+const fitLive=()=>D.querySelectorAll('.live .screen').forEach(sc=>{const f=sc.querySelector('iframe');sc.style.setProperty('--s',(sc.clientWidth/f.offsetWidth).toFixed(4))});
+addEventListener('resize',fitLive);fitLive();
 
 // trie demo
 const words=['react','react.js','redux','rest apis','responsive design','recursion','regex','node.js','nlp','numpy','mongodb','machine learning','matplotlib','mern stack','pandas','python','postgresql','pagination','seaborn','scikit-learn','sql','search','trie','typescript','tailwind css','docker','data structures','data analysis','data validation','dbms','aws','algorithms','api integration','artificial intelligence','java','javascript','jupyter','git','github','graph traversal','express.js','caching','computer networks','css','html','hashing','operating systems','oop','blockchain','bitcoin','binary search','kaplan-meier','cox regression','survival analysis','e-voting'];
@@ -675,7 +696,7 @@ const prog=$('#prog'),sig=$('.bigsig'),trio=[...D.querySelectorAll('.trio>.sheet
 const below=el=>el.getBoundingClientRect().top>innerHeight*.92;
 // one-shot reveals, only for things not already on screen
 // phones: cards slide out from under the previous card as you scroll
-const groups=rm||wide.matches?[]:[[...D.querySelectorAll('.works>.work')],[...D.querySelectorAll('.clips>.clipping')]];
+const groups=rm||wide.matches?[]:[...[...D.querySelectorAll('.works')].map(w=>[...w.children]),[...D.querySelectorAll('.clips>.clipping')]];
 const stacked=new Set(groups.flat());stacked.forEach(el=>el.classList.add('in'));
 const waits=[...[...D.querySelectorAll('.drop')].filter(el=>!stacked.has(el)),$('#sk'),...D.querySelectorAll('.entry'),$('.post')];
 if(!rm&&'IntersectionObserver' in window){
@@ -701,7 +722,7 @@ const onScroll=()=>{ticking=false;
   const list=phone?[...groups,[folder,...trio.filter(el=>el.offsetParent)]]:[];
   if(!phone)[...groups.flat(),...trio].forEach(el=>{el.style.translate=el.style.rotate=el.style.zIndex=''});
   if(phone)trio.forEach(el=>{el.style.removeProperty('--tx');el.style.removeProperty('--ty');el.style.removeProperty('--tr')});
-  list.forEach(g=>{const top=g[0]===folder;g.forEach((el,i)=>{if(!i)return;el.style.zIndex=top?4-i:20-i;const pv=g[i-1],a=doc(el),b=doc(pv),nat=a.y-scrollY,q=ez(cl((vh*(top&&i==1?.95:1.05)-nat)/(vh*.4)));
+  list.forEach(g=>{const top=g[0]===folder;g.forEach((el,i)=>{if(el!==folder)el.style.zIndex=top?4-i:20-i;if(!i)return;const pv=g[i-1],a=doc(el),b=doc(pv),nat=a.y-scrollY,q=ez(cl((vh*(top&&i==1?.95:1.05)-nat)/(vh*.4)));
     const dx=pv===folder?0:b.x-a.x,dy=pv===folder?b.y+pv.offsetHeight*.25-a.y:b.y-a.y;
     el.style.translate=`${(dx*(1-q)).toFixed(1)}px ${(dy*(1-q)).toFixed(1)}px`;el.style.rotate=((1-q)*(i%2?8:-8)).toFixed(2)+'deg'})});
 };
