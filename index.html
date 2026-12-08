@@ -195,6 +195,23 @@ footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:7
 .post .stampbox{transition:transform .4s .7s cubic-bezier(.3,1.6,.5,1)}
 .js .post.wait .stampbox{transform:scale(1.8) rotate(-20deg)}
 .welcome .hand-sweep{position:absolute}
+
+/* v7: avatar sticker, star stickers, tilting cards */
+.me{--skin:#f5d6c3;--hair:#2b1a14;--top:#e9b9c9;filter:drop-shadow(0 8px 10px rgba(60,30,40,.3));cursor:pointer;z-index:3}
+.me svg{display:block;width:100%;height:auto;overflow:visible}
+.me .eyes{transform-box:fill-box;transform-origin:center}
+.me.blink .eyes{transform:scaleY(.1)}
+.me .eyes{transition:transform .08s}
+.me.talk .mouth{d:path("M86 124Q100 148 114 124Z")}
+.bubble{position:absolute;left:50%;bottom:100%;translate:-50% 0;min-width:150px;max-width:220px;background:#fffdf6;border:1.5px solid #2a2620;border-radius:16px;padding:8px 12px;font:600 18px/1.15 Caveat,cursive;text-align:center;box-shadow:3px 3px 0 #2a2620;opacity:0;scale:.6;transform-origin:50% 100%;transition:opacity .2s,scale .3s cubic-bezier(.3,1.6,.5,1);pointer-events:none;margin-bottom:6px}
+.bubble::after{content:"";position:absolute;left:50%;top:100%;width:12px;height:12px;background:#fffdf6;border:1.5px solid #2a2620;border-width:0 1.5px 1.5px 0;translate:-50% -6px;rotate:45deg}
+.me.say .bubble,.me:hover .bubble{opacity:1;scale:1}
+.me.wave{animation:wave .6s ease 2}
+@keyframes wave{50%{rotate:-8deg}}
+.stuck{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;z-index:50;cursor:pointer;animation:stick .45s cubic-bezier(.3,1.7,.5,1) both;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+@keyframes stick{from{scale:2.2;opacity:0;rotate:-60deg}}
+@media(max-width:860px){.me{order:-1;width:46%!important;align-self:center!important;margin:0 0 6px!important}.bubble{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.me.wave,.stuck{animation:none}}
 /* v6: folder pins while the next papers are dealt over it */
 @media(min-width:861px) and (prefers-reduced-motion:no-preference){
  .js .pile>header.desk{position:sticky;top:var(--stick,70px);z-index:1}
@@ -289,7 +306,7 @@ nav .mob{display:none}
   <div class="folder" id="folder">
     <div class="fbg" aria-hidden="true"></div>
     <span class="tabname">ANSHIKA_SHARMA / 2026</span>
-    <span class="hint">psst… drag the papers around ✦</span>
+    <span class="hint">psst… drag the papers, double-click to stick a star ✦</span>
     <svg class="star" style="left:-22px;top:30px;transform:rotate(-12deg)"><use href="#st"/></svg>
     <svg class="star" style="left:-6px;top:4px;width:26px;height:26px"><use href="#st"/></svg>
     <svg class="star" style="right:-22px;top:150px;width:58px;height:58px"><use href="#st"/></svg>
@@ -338,6 +355,36 @@ nav .mob{display:none}
       open to internships!
       <small>full-stack · AI/ML · let's talk ↓</small>
     </div>
+
+    <figure class="scrap me" id="me" style="left:53%;bottom:11%;width:15%;--r:4deg;--d:.8s;margin:0" aria-label="Illustrated avatar of Anshika. Click it to say hi.">
+      <div class="bubble" id="bub" aria-live="polite">hi, I'm Anshika!</div>
+      <svg viewBox="-10 20 220 220" aria-hidden="true">
+        <defs><g id="av">
+          <path d="M54 96C46 36 154 36 146 96L156 196Q100 206 44 196Z" fill="var(--hair)"/>
+          <path d="M26 240Q28 178 100 170Q172 178 174 240Z" fill="var(--top)"/>
+          <rect x="88" y="138" width="24" height="36" rx="10" fill="var(--skin)"/>
+          <circle cx="60" cy="108" r="9" fill="var(--skin)"/><circle cx="140" cy="108" r="9" fill="var(--skin)"/>
+          <ellipse cx="100" cy="102" rx="40" ry="46" fill="var(--skin)"/>
+        </g></defs>
+        <use href="#av" fill="none" stroke="#fff" stroke-width="16" stroke-linejoin="round" style="stroke:#fff"/>
+        <use href="#av"/>
+        <path d="M82 172Q100 188 118 172" fill="none" stroke="#2a2620" stroke-width="2" opacity=".25"/>
+        <g fill="#d9b45a"><circle cx="57" cy="103" r="2"/><circle cx="56" cy="111" r="2"/><circle cx="143" cy="103" r="2"/><circle cx="144" cy="111" r="2"/></g>
+        <g fill="none" stroke="#d9b45a" stroke-width="2.4"><circle cx="60" cy="122" r="4.5"/><circle cx="140" cy="122" r="4.5"/></g>
+        <path d="M60 104Q56 52 100 50Q144 52 140 104Q138 80 128 70Q112 58 100 60Q88 58 72 70Q62 80 60 104Z" fill="var(--hair)"/>
+        <path d="M101 58Q90 72 84 88Q76 102 66 118L56 112Q54 62 101 54Z" fill="var(--hair)"/>
+        <path d="M99 58Q110 72 116 88Q124 102 134 118L144 112Q146 62 99 54Z" fill="var(--hair)"/>
+        <path d="M98 60Q86 74 80 92M102 60Q114 74 120 92" fill="none" stroke="#5a3a2c" stroke-width="1.5" opacity=".6"/>
+                <g class="eyes"><ellipse cx="84" cy="104" rx="7.5" ry="8" fill="#fff"/><ellipse cx="116" cy="104" rx="7.5" ry="8" fill="#fff"/>
+          <g id="pup" fill="#2b1a14"><circle cx="84" cy="105" r="4.6"/><circle cx="116" cy="105" r="4.6"/></g></g>
+        <path d="M75 93Q84 89 92 92M108 92Q116 89 125 93" fill="none" stroke="var(--hair)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="106" cy="117" r="1.6" fill="#d9b45a"/>
+        <ellipse cx="72" cy="120" rx="8" ry="5" fill="#f08aa4" opacity=".5"/><ellipse cx="128" cy="120" rx="8" ry="5" fill="#f08aa4" opacity=".5"/>
+        <path class="mouth" d="M86 124Q100 142 114 124Z" fill="#8a2e3e"/><path d="M89 125.5Q100 129 111 125.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <use href="#st" x="124" y="46" width="24" height="24"/>
+        <text x="100" y="224" text-anchor="middle" font-family="Caveat" font-size="22" fill="#2a2620">that's me ✦</text>
+      </svg>
+    </figure>
   </div>
 </header>
 
@@ -497,6 +544,20 @@ D.querySelectorAll('.scrap').forEach(el=>{
   el.addEventListener('pointermove',e=>{if(!on)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<5)return;moved=true;el.classList.add('drag');el.style.setProperty('--dx',ox+dx+'px');el.style.setProperty('--dy',oy+dy+'px')});
   el.addEventListener('pointerup',e=>{on=false;el.classList.remove('drag');el.dataset.moved=moved?'1':''});
 });
+
+
+// avatar: eyes follow the pointer, blinks, talks on click
+const me=$('#me'),pup=$('#pup'),bub=$('#bub');
+const lines=["hi, I'm Anshika!","click a dot in the graph, it traces 5 hops","try the autocomplete in Selected work","take my Whimsi quiz with a friend!","GuideHub reads any repo for you","I'm looking for internships ✦","double-click the folder for stars"];
+let li=0,sayT;
+addEventListener('pointermove',e=>{const b=me.getBoundingClientRect();if(!b.width)return;const cx=b.left+b.width*.45,cy=b.top+b.height*.4,a=Math.atan2(e.clientY-cy,e.clientX-cx),d=Math.min(3.2,Math.hypot(e.clientX-cx,e.clientY-cy)/60);pup.setAttribute('transform',`translate(${(Math.cos(a)*d).toFixed(2)} ${(Math.sin(a)*d).toFixed(2)})`)},{passive:true});
+if(!rm)(function blink(){setTimeout(()=>{me.classList.add('blink');setTimeout(()=>{me.classList.remove('blink');blink()},140)},2500+Math.random()*3000)})();
+me.addEventListener('click',()=>{if(me.dataset.moved)return;li=(li+1)%lines.length;bub.textContent=lines[li];me.classList.remove('wave');void me.offsetWidth;me.classList.add('say','talk','wave');clearTimeout(sayT);setTimeout(()=>me.classList.remove('talk'),700);sayT=setTimeout(()=>me.classList.remove('say'),3200)});
+// double-click the folder to stick a chrome star; click a star to peel it off
+const fold=$('#folder');
+fold.addEventListener('dblclick',e=>{if(!wide.matches||e.target.closest('.scrap,a,button,input,canvas'))return;const b=fold.getBoundingClientRect(),st=D.createElementNS('http://www.w3.org/2000/svg','svg');st.setAttribute('class','stuck');st.innerHTML='<use href="#st"/>';st.style.left=e.clientX-b.left+'px';st.style.top=e.clientY-b.top+'px';st.style.rotate=(Math.random()*60-30|0)+'deg';st.addEventListener('click',()=>st.remove());fold.append(st);getSelection().removeAllRanges()});
+// work cards tilt toward the pointer
+if(matchMedia('(hover:hover)').matches&&!rm)D.querySelectorAll('.work').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(900px) rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateY(-6px)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
 
 // transaction graph in the polaroid
 const cv=$('#cv'),ro=$('#ro'),ctx=cv.getContext('2d');
