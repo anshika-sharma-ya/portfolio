@@ -19,11 +19,9 @@ Scrapbook-style personal portfolio of Anshika Sharma: one static `index.html` (n
 | --- | --- |
 | ![Selected work section](docs/screenshots/work.jpg) | ![Experience and school section](docs/screenshots/experience.jpg) |
 
-<p align="center">
-  <img src="docs/screenshots/mobile.jpg" alt="The desk on a phone" width="260">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-experience.jpg" alt="Experience section on a phone" width="260">
-</p>
+| Research clippings | Skills on label tape |
+| --- | --- |
+| ![Research section](docs/screenshots/research.jpg) | ![Skills section](docs/screenshots/skills.jpg) |
 
 ## At a glance
 
